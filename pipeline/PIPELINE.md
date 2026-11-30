@@ -30,6 +30,12 @@ bold captions (key words highlighted with *stars*), and a synthetic English voic
 ## Episode steps
 1. Find a trend that is rising or peaking NOW (web search: "TikTok trends this week", virlo.ai/trends).
    Pick one with a genuine, explainable physics angle not in episodes_log.md.
+1b. Identify the trend's SIGNATURE element — the catchphrase, sound, chant, gesture or visual gag that makes people
+   recognise it (e.g. "huss, huss, huss" in the "In this town everybody goes out partying except me" trend).
+   Verify it from sources. The episode MUST include it: in the narration (said by the voice) AND on screen
+   (caption/animation), ideally at the matching moment (e.g. "huss, huss, huss" while the ball is dribbled/shot).
+   Viewers comment "where is <signature>?" when it is missing. Skip any signature that is sexual, hateful,
+   or otherwise not brand-safe, and pick a different trend instead.
 2. Write 8–11 short narration lines (hook in line 1, payoff, "Follow for the science behind the next trend." last).
    Every physics claim must be correct; prefer qualitative statements over numbers you can't verify.
 3. `tts()` → timing; build 5–6 scenes whose boundaries sit on line start times; captions = shortened lines.
