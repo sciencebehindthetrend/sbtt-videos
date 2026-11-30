@@ -7,3 +7,4 @@
 | 2026-11-27 | The tree goes up (Christmas tree / Mariah "It's Time") | Christmas lights: series circuit + bulb shunt | videos/2026-11-27_christmas_lights_series.mp4 |
 | 2026-11-28 | GTA 6 loading screen intro (CapCut template, tropical sunset backdrop) | Rayleigh scattering: why sunsets are orange/pink, sky blue | videos/2026-11-28_gta6_sunset_scattering.mp4 |
 | 2026-11-29 | In this town everybody goes out partying except me (Rising on Virlo) | Basketball shot arc: entry angle, ~50° launch, backspin | videos/2026-11-29_basketball_arc.mp4 |
+| 2026-11-30 | Kung Fu Fighting bottle stack (tag-team water-bottle stacking, Newengen Nov 2026) | Center of mass over base of support; taller stack = smaller tipping angle; offsets accumulate | videos/2026-11-30_bottle_stack_balance.mp4 |
