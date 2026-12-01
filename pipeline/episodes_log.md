@@ -8,3 +8,4 @@
 | 2026-11-28 | GTA 6 loading screen intro (CapCut template, tropical sunset backdrop) | Rayleigh scattering: why sunsets are orange/pink, sky blue | videos/2026-11-28_gta6_sunset_scattering.mp4 |
 | 2026-11-29 | In this town everybody goes out partying except me (Rising on Virlo) | Basketball shot arc: entry angle, ~50° launch, backspin | videos/2026-11-29_basketball_arc.mp4 |
 | 2026-11-30 | Kung Fu Fighting bottle stack (tag-team water-bottle stacking, Newengen Nov 2026) | Center of mass over base of support; taller stack = smaller tipping angle; offsets accumulate | videos/2026-11-30_bottle_stack_balance.mp4 |
+| 2026-12-01 | Chipmunks Dance (trio jumps/swaps/spins, New Engen Dec 2026) — signature: sped-up chipmunk-voiced "You Spin Me Round" edit + trio jumping on the beat | Why sped-up audio sounds like chipmunks: frequency scaling, 2x speed = +1 octave, formants shift up, half-speed recording trick, record rpm | videos/2026-12-01_chipmunk_voice_pitch.mp4 |
