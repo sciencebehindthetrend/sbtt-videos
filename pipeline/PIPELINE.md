@@ -43,7 +43,7 @@ bold captions (key words highlighted with *stars*), and a synthetic English voic
    between y=900 and 1650. Captions at y≈1380.
 5. Render 3–5 key stills, LOOK at them, fix overlaps, then render all scenes and `assemble(..., max_bytes=40_000_000)`
    (no 3 MB limit with GitHub; keep full quality).
-6. Copy the mp4 to `videos/YYYY-MM-DD_slug.mp4`, commit (author sciencebehindthetrend <sciencebehindthetrend@gmail.com>)
+6. Copy the mp4 to `videos/YYYY-MM-DD_slug.mp4`, commit (use the git author the environment requires; do not force a specific author)
    and `git -c push.negotiate=true push origin HEAD:main`. Video URL = the raw.githubusercontent.com URL above.
 7. Buffer (organization "My organization" 6b0844039aae838b0c34e3db), channels:
    - TikTok `6b0845298541f09ecbb067ac` — metadata.tiktok.isAiGenerated=true
