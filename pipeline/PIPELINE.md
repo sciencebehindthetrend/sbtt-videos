@@ -1,7 +1,7 @@
 # Science Behind The Trend — daily episode pipeline
 
 Channel: "Science Behind The Trend" (English, faceless). Each episode = one vertical 1080x1920 video,
-40–60 s, explaining the real physics/engineering behind a CURRENT viral trend, with animated diagrams,
+20–30 s (hard max 32 s), explaining the real physics/engineering behind a CURRENT viral trend, with animated diagrams,
 bold captions (key words highlighted with *stars*), and a synthetic English voiceover.
 
 ## Repository layout (github.com/sciencebehindthetrend/sbtt-videos, public)
@@ -36,7 +36,19 @@ bold captions (key words highlighted with *stars*), and a synthetic English voic
    (caption/animation), ideally at the matching moment (e.g. "huss, huss, huss" while the ball is dribbled/shot).
    Viewers comment "where is <signature>?" when it is missing. Skip any signature that is sexual, hateful,
    or otherwise not brand-safe, and pick a different trend instead.
-2. Write 8–11 short narration lines (hook in line 1, payoff, "Follow for the science behind the next trend." last).
+2. Write 5–7 VERY short narration lines (target 20–30 s total, hard max 32 s; check the timing after tts()).
+   RETENTION RULES (data 2026-12-04: avg watch time was only 6–10 s on 55 s videos):
+   - Second 0–1 = the hook. Open directly on the trend's visual/signature + a punchy on-screen question
+     (e.g. "Why does ONE bulb kill the whole string?"). No "Everyone's doing…" intro, no slow build-up,
+     no series banner during the first 2 s (show it from 2 s on).
+   - Pace: a visual change every 1.5–2 s (new diagram element, zoom, cut). Nothing static for more than 2 s.
+   - Mid-video (around 40–60 % of the duration) a specific follow CTA tied to the series, e.g.
+     "Follow — tomorrow: <next teaser>" as a short caption (voice optional). No generic "follow for more" at the end.
+   - Series format: every episode is numbered "TREND PHYSICS #N" (N = number of rows in episodes_log.md + 1),
+     shown in the banner from 2 s and at the start of every caption/title.
+   - End on a loop: the last frame/line leads straight back into the first (e.g. ends on the question the video
+     opens with, or the same image), so viewers rewatch.
+   - Prefer concrete, physical topics (sport, body, everyday objects) — they performed best (~1 000+ views vs ~200).
    Every physics claim must be correct; prefer qualitative statements over numbers you can't verify.
 3. `tts()` → timing; build 5–6 scenes whose boundaries sit on line start times; captions = shortened lines.
 4. Keep everything inside the safe zone: nothing important above y=230, below y=1650, or in the right 150 px
@@ -54,3 +66,8 @@ bold captions (key words highlighted with *stars*), and a synthetic English voic
    and tell the owner which one and why. Never use shareNow.
 8. Append the episode (date, trend, topic, video file name) to pipeline/episodes_log.md, commit and push.
 9. Notify the owner (in French): topic, why that trend, the captions, and which posts are scheduled for 20:00 Paris (or left as drafts, and why).
+
+
+## Engagement
+- In every caption, end with ONE short question that invites a comment (opinion or guess, not "thoughts?").
+- Captions/titles start with "Trend Physics #N:".
