@@ -53,6 +53,9 @@ bold captions (key words highlighted with *stars*), and a synthetic English voic
 3. `tts()` → timing; build 5–6 scenes whose boundaries sit on line start times; captions = shortened lines.
 4. Keep everything inside the safe zone: nothing important above y=230, below y=1650, or in the right 150 px
    between y=900 and 1650. Captions at y≈1380.
+4b. MUSIC (every episode): generate an original background track with make_music(total_duration,
+   "music.wav", seed=<YYYYMMDD as int>) and mix it under the voice with mix_music("voice.wav", "music.wav",
+   "voice_music.wav"); pass voice_music.wav to assemble(). Never embed a copyrighted/trending song in the file.
 5. Render 3–5 key stills, LOOK at them, fix overlaps, then render all scenes and `assemble(..., max_bytes=40_000_000)`
    (no 3 MB limit with GitHub; keep full quality).
 6. Copy the mp4 to `videos/YYYY-MM-DD_slug.mp4`, commit (use the git author the environment requires; do not force a specific author)

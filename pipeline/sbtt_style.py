@@ -198,3 +198,85 @@ def assemble(scene_files, voice_wav, out_mp4, max_bytes=2_900_000):
         if _os.path.getsize(out_mp4) <= max_bytes:
             return crf
     return None
+
+
+# ================= original background music (royalty-free, generated) =================
+def make_music(duration, path, seed=0, sr=24000, bpm=None):
+    """Generate an original upbeat lo-fi/electro loop (kick, snare, hats, bass, chords) as WAV.
+    Fully synthetic -> no copyright. Different seed = different key/tempo/progression."""
+    import numpy as np, soundfile as sf
+    rng = np.random.default_rng(seed)
+    bpm = bpm or int(rng.integers(100, 126))
+    beat = 60.0 / bpm
+    n = int(duration * sr) + sr
+    out = np.zeros(n, dtype=np.float32)
+    t_all = np.arange(n) / sr
+    root = 45 + int(rng.integers(0, 10))            # MIDI root (A2..F#3)
+    progs = [[0, 5, 7, 3], [0, 7, 9, 5], [0, 3, 5, 7], [0, 8, 3, 10]]
+    prog = progs[int(rng.integers(0, len(progs)))]
+    minor = rng.random() < 0.5
+    third = 3 if minor else 4
+    f = lambda m: 440.0 * 2 ** ((m - 69) / 12)
+
+    def put(sig, start):
+        i0 = int(start * sr)
+        if i0 >= n: return
+        j = min(n, i0 + len(sig)); out[i0:j] += sig[:j - i0]
+
+    def env(L, a=0.005, d=0.2):
+        tt = np.arange(int(L * sr)) / sr
+        return np.minimum(1, tt / a) * np.exp(-tt / d)
+
+    kick_t = np.arange(int(0.3 * sr)) / sr
+    kick = np.sin(2 * np.pi * (50 + 120 * np.exp(-kick_t * 30)) * kick_t) * np.exp(-kick_t * 9)
+    snare = (rng.standard_normal(int(0.2 * sr)) * env(0.2, 0.001, 0.06)).astype(np.float32)
+    hat = (np.diff(rng.standard_normal(int(0.05 * sr) + 1)) * env(0.05, 0.0005, 0.012)).astype(np.float32)
+
+    bars = int(duration / (4 * beat)) + 2
+    for b in range(bars):
+        chord_root = root + prog[b % 4]
+        t0 = b * 4 * beat
+        # chord pad (soft saw-ish via few harmonics), whole bar
+        L = 4 * beat
+        tt = np.arange(int(L * sr)) / sr
+        pad = np.zeros_like(tt)
+        for iv in (12, 12 + third, 19):
+            fr = f(chord_root + iv)
+            for h in (1, 2, 3):
+                pad += np.sin(2 * np.pi * fr * h * tt) / (h * 1.6)
+        pad *= np.minimum(1, tt / 0.15) * np.minimum(1, (L - tt) / 0.2)
+        put(0.05 * pad, t0)
+        for s in range(8):                       # 8th notes
+            ts = t0 + s * beat / 2
+            if s % 2 == 0:                        # quarter: kick on 1 & 3, snare on 2 & 4
+                put(0.9 * kick if s in (0, 4) else 0.35 * snare, ts)
+            put(0.12 * hat, ts)
+            # bass: root on 8ths with occasional octave
+            Lb = beat / 2
+            tb = np.arange(int(Lb * sr)) / sr
+            fr = f(chord_root + (12 if s in (3, 7) else 0))
+            bass = np.tanh(2.5 * np.sin(2 * np.pi * fr * tb)) * np.exp(-tb * 6)
+            put(0.22 * bass.astype(np.float32), ts)
+    out = out[:int(duration * sr)]
+    fade = int(0.8 * sr)
+    out[-fade:] *= np.linspace(1, 0, fade)
+    out[:int(0.05 * sr)] *= np.linspace(0, 1, int(0.05 * sr))
+    out = out / max(1e-6, np.abs(out).max()) * 0.9
+    sf.write(path, out, sr)
+    return bpm
+
+def mix_music(voice_wav, music_wav, out_wav, music_db=-17.0, duck_db=-7.0):
+    """Mix music under the voice: music at music_db, ducked a further duck_db while the voice speaks."""
+    import numpy as np, soundfile as sf
+    v, sr = sf.read(voice_wav, dtype="float32")
+    m, sr2 = sf.read(music_wav, dtype="float32")
+    assert sr == sr2
+    m = np.pad(m, (0, max(0, len(v) - len(m))))[:len(v)]
+    win = int(0.05 * sr)
+    envv = np.convolve(np.abs(v), np.ones(win) / win, mode="same")
+    speaking = (envv > 0.02).astype(np.float32)
+    speaking = np.convolve(speaking, np.ones(int(0.3 * sr)) / int(0.3 * sr), mode="same")
+    gain = 10 ** (music_db / 20) * (1 - (1 - 10 ** (duck_db / 20)) * np.clip(speaking, 0, 1))
+    mix = v + m * gain
+    mix = mix / max(1e-6, np.abs(mix).max()) * 0.9
+    sf.write(out_wav, mix, sr)
