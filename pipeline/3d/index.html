@@ -1,0 +1,18 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<style>html,body{margin:0;background:#000;overflow:hidden}canvas{display:block}</style>
+<script type="importmap">{"imports":{"three":"./node_modules/three/build/three.module.js","three/addons/":"./node_modules/three/examples/jsm/"}}</script>
+</head><body>
+<script type="module">
+  // index.html?ep=episodes/<file>.js — loads the episode module and exposes window.renderAt(T) -> {img, pts}
+  const ep = new URLSearchParams(location.search).get('ep');
+  const kit = await import('./kit.js');
+  const mod = await import('./' + ep);
+  window.renderAt = (T) => {
+    const pts = mod.renderAt(T) || {};
+    kit.render();
+    return { img: kit.renderer.domElement.toDataURL('image/jpeg', 0.92), pts };
+  };
+  window.ready = true;
+</script>
+</body></html>
